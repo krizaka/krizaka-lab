@@ -72,6 +72,7 @@
 ## References
 
 - [README.md](README.md): the guide table and addresses.
+- [docs/architecture/lab.c4](docs/architecture/lab.c4): the lab's C4 model (ADR-027), checked against `main` for drift.
 - [docs/adr](docs/adr): the lab's decision records index (`scripts/check-budget.mjs` cites ADR-001 §6 and ADR-008 §6).
 - [Org standards](https://github.com/krizaka/.github/tree/main/docs/standards) of krizaka/.github; the [engineering charter](https://github.com/krizaka/.github/blob/main/AGENTS.template.md).
 - [krizaka-engineering skill](https://github.com/krizaka/krizaka-agents/blob/main/plugins/krizaka-engineering/skills/krizaka-engineering/SKILL.md).
