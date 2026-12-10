@@ -15,7 +15,7 @@ model {
       technology 'Markdown, TypeScript'
       metadata {
         repo 'krizaka-lab'
-        adr 'ADR-008'
+        issue 'krizaka-internal#5941'
       }
     }
   }
