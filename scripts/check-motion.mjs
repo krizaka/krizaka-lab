@@ -28,8 +28,8 @@ export async function sampleFlow(page) {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const started = (p) => p.getAnimations().some((a) => a.playState === "running" && Number(a.currentTime) > 0);
     const deadline = performance.now() + 8000; // the loops start ~1.2 s after load (html[data-motion])
-    while (!reduced && !photons.every(started) && performance.now() < deadline)
-      await new Promise((r) => requestAnimationFrame(r));
+    const waiting = () => !reduced && !photons.every(started) && performance.now() < deadline;
+    while (waiting()) await new Promise((r) => requestAnimationFrame(r));
     const running = photons.every((p) => p.getAnimations().some((a) => a.playState === "running"));
     const readings = photons.map((p) => {
       const seen = new Set();
