@@ -1,0 +1,22 @@
+// The lab's containers, current and target (ADR-027). `lab` is a system of the org family (@krizaka/org), so this file
+// extends it and never declares it. The lab publishes nothing: one static site, built from the root of the repository.
+model {
+  extend lab {
+    site = site 'Lab site' {
+      description 'The guides, the four scenarios and the canvas experiments, played on screens made of @krizaka/ui, in dark and light, with a designed reduced-motion path.'
+      technology 'Vite, React, @krizaka/ui'
+      metadata {
+        repo 'krizaka-lab'
+      }
+    }
+
+    experiments = library 'Experiments' {
+      description 'The experiments by area (motion, java, ai, ui, data), one README each: what it tests, its status (idea, prototype, promoted, dropped) and the issue or ADR it feeds. Nothing outside the lab imports from it.'
+      technology 'Markdown, TypeScript'
+      metadata {
+        repo 'krizaka-lab'
+        issue 'krizaka-internal#5941'
+      }
+    }
+  }
+}
