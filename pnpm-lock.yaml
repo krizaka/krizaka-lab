@@ -502,16 +502,6 @@ packages:
       typescript:
         optional: true
 
-  '@krizaka/icons@0.11.0':
-    resolution: {integrity: sha512-Og3mB9C1x20ikSHVnAsNcwOWGb/ieRMRNVTHM6ZqIoVYPzzidl2UALEiXx0Yd5/A2jKJvVAUPLC0K2plCLs3yg==}
-    engines: {node: '>=22'}
-    peerDependencies:
-      react: '>=18'
-      react-native-svg: '>=15'
-    peerDependenciesMeta:
-      react-native-svg:
-        optional: true
-
   '@krizaka/icons@0.12.0':
     resolution: {integrity: sha512-tUnmrsLPXwVMfJP1WU7caWy2Qby3tTfclG5D60rJ5jEi4ArpnwK4dABbizU70G0FJnEYjxgWPE/QrIwOz6t/uA==}
     engines: {node: '>=22'}
@@ -3273,10 +3263,6 @@ snapshots:
     optionalDependencies:
       react: 19.3.1
       typescript: 5.9.3
-
-  '@krizaka/icons@0.11.0(react@19.3.1)':
-    dependencies:
-      react: 19.3.1
 
   '@krizaka/icons@0.12.0(react@19.3.1)':
     dependencies:
