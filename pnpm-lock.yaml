@@ -21,8 +21,8 @@ importers:
         specifier: ^0.2.9
         version: 0.2.9(react@19.3.1)(typescript@5.9.3)
       '@krizaka/icons':
-        specifier: ^0.11.0
-        version: 0.11.0(react@19.3.1)
+        specifier: ^0.12.0
+        version: 0.12.0(react@19.3.1)
       '@krizaka/query':
         specifier: ^0.4.0
         version: 0.4.0(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1)
@@ -504,6 +504,16 @@ packages:
 
   '@krizaka/icons@0.11.0':
     resolution: {integrity: sha512-Og3mB9C1x20ikSHVnAsNcwOWGb/ieRMRNVTHM6ZqIoVYPzzidl2UALEiXx0Yd5/A2jKJvVAUPLC0K2plCLs3yg==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      react: '>=18'
+      react-native-svg: '>=15'
+    peerDependenciesMeta:
+      react-native-svg:
+        optional: true
+
+  '@krizaka/icons@0.12.0':
+    resolution: {integrity: sha512-tUnmrsLPXwVMfJP1WU7caWy2Qby3tTfclG5D60rJ5jEi4ArpnwK4dABbizU70G0FJnEYjxgWPE/QrIwOz6t/uA==}
     engines: {node: '>=22'}
     peerDependencies:
       react: '>=18'
@@ -3265,6 +3275,10 @@ snapshots:
       typescript: 5.9.3
 
   '@krizaka/icons@0.11.0(react@19.3.1)':
+    dependencies:
+      react: 19.3.1
+
+  '@krizaka/icons@0.12.0(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
