@@ -31,6 +31,34 @@ test("the hero opens the first guide of the list, with the library's Button", ()
   assert.ok(GUIDES[0]);
 });
 
+const scenarios = readFileSync(new URL("../src/lab/scenarios.tsx", import.meta.url), "utf8");
+const deliverySource = scenarios.slice(
+  scenarios.indexOf("export function Delivery"),
+  scenarios.indexOf("/** The scenario cards' narrowest column"),
+);
+
+test("the home mounts no live map", () => {
+  // the home hands every scenario view the preview flag, inert and hidden from assistive tech
+  assert.match(home, /<View preview \/>/);
+  // Delivery draws its StaticMap alone when previewing: the live <Map> sits only in the other branch
+  assert.match(deliverySource, /preview\s*\?\s*\(\s*<StaticMap/);
+  assert.equal(deliverySource.match(/<Map\b/g)?.length, 1);
+  assert.ok(deliverySource.indexOf("<StaticMap") < deliverySource.indexOf("<Map"));
+});
+
+test("a replay keeps the map", () => {
+  const mapTag = deliverySource.slice(
+    deliverySource.indexOf("<Map\n"),
+    deliverySource.indexOf(">", deliverySource.indexOf('className="lab-map-view"')),
+  );
+  assert.doesNotMatch(mapTag, /\bkey=/);
+  const routeTag = deliverySource.slice(
+    deliverySource.indexOf("<Route"),
+    deliverySource.indexOf("/>", deliverySource.indexOf("<Route")),
+  );
+  assert.match(routeTag, /key=\{`\$\{run\}-\$\{v\.duration\}-\$\{trip\}-\$\{v\.easing\}`\}/);
+});
+
 const MIME = {
   ".html": "text/html",
   ".js": "text/javascript",
