@@ -22,12 +22,10 @@ const atOrAbove = (version, floor) => {
 const lockedVersions = (name) =>
   [...lock.matchAll(new RegExp(String.raw`^ {2}${name}@(\d+\.\d+\.\d+):`, "gm"))].map((m) => m[1]);
 
-for (const [name, floor] of Object.entries(FLOORS)) {
-  test(`every locked copy of ${name} is at or above ${floor.join(".")}`, () => {
-    const versions = lockedVersions(name);
-    assert.ok(versions.length > 0, `${name} is locked`);
-    for (const version of versions) {
-      assert.ok(atOrAbove(version, floor), `locked ${name} ${version} is below ${floor.join(".")}`);
-    }
-  });
-}
+test("every locked copy of minimatch is at or above 11.0.10", () => {
+  const versions = lockedVersions("minimatch");
+  assert.ok(versions.length > 0, "minimatch is locked");
+  for (const version of versions) {
+    assert.ok(atOrAbove(version, FLOORS.minimatch), `locked minimatch ${version} is below 11.0.10`);
+  }
+});
