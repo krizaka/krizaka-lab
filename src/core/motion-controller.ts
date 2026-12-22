@@ -15,6 +15,14 @@ export interface RenderLoopOptions {
   playing?: boolean;
 }
 
+/** Seconds one reference frame lasts (60 fps): the unit a per-frame spawn probability is written in. */
+const REFERENCE_FRAME_SECONDS = 1 / 60;
+
+/** A per-reference-frame probability turned into the chance for a step of `deltaTime` seconds, so the rate per second stays the same at any frame rate. */
+export function spawnChance(perFrameChance: number, deltaTime: number): number {
+  return 1 - (1 - Math.min(Math.max(perFrameChance, 0), 1)) ** (deltaTime / REFERENCE_FRAME_SECONDS);
+}
+
 export class MotionController {
   private readonly canvas: HTMLCanvasElement;
   private readonly onRender: (deltaTime: number, timestamp: number) => void;
@@ -25,6 +33,7 @@ export class MotionController {
   private playing = true;
   private resizeObserver: ResizeObserver | null = null;
   private mutationObserver: MutationObserver | null = null;
+  private readonly listeners = new AbortController();
 
   constructor(options: RenderLoopOptions) {
     this.canvas = options.canvas;
@@ -58,6 +67,10 @@ export class MotionController {
       }
     }
 
+    if (typeof document !== "undefined") {
+      document.addEventListener("visibilitychange", () => this.evaluateLoopState(), { signal: this.listeners.signal });
+    }
+
     this.syncSize();
   }
 
@@ -70,6 +83,10 @@ export class MotionController {
   public isReducedMotion(): boolean {
     if (globalThis.window === undefined || !globalThis.matchMedia) return false;
     return globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  public isHidden(): boolean {
+    return typeof document !== "undefined" && document.hidden;
   }
 
   public isOffscreen(): boolean {
@@ -107,7 +124,8 @@ export class MotionController {
   }
 
   public evaluateLoopState(): void {
-    const shouldRun = this.playing && !this.isReducedMotion() && !this.isOffscreen() && !this.isSettling();
+    const shouldRun =
+      this.playing && !this.isHidden() && !this.isReducedMotion() && !this.isOffscreen() && !this.isSettling();
     if (shouldRun && !this.isRunning) {
       this.start();
     } else if (!shouldRun && this.isRunning) {
@@ -118,7 +136,7 @@ export class MotionController {
 
   public start(): void {
     if (this.isRunning) return;
-    if (this.isReducedMotion() || this.isOffscreen() || this.isSettling()) {
+    if (this.isHidden() || this.isReducedMotion() || this.isOffscreen() || this.isSettling()) {
       this.renderSingleFrame();
       return;
     }
@@ -151,6 +169,7 @@ export class MotionController {
   };
 
   public destroy(): void {
+    this.listeners.abort();
     this.stop();
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();

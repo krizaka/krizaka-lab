@@ -5,8 +5,9 @@
  * 100% self-contained in krizaka-lab.
  */
 
-import { Point2D } from "./types";
+import type { Point2D } from "./types";
 import { SpringVector2D } from "./spring-physics";
+import { spawnChance } from "./motion-controller";
 
 export type CognitiveCluster = "sovkora" | "voice" | "jarvis";
 
@@ -60,6 +61,7 @@ export class NeuralLatticeRenderer {
   private potentials: ActionPotential[] = [];
   private time = 0;
   private mousePos: Point2D = { x: -1000, y: -1000 };
+  private readonly listeners = new AbortController();
   private readonly cursorSpring: SpringVector2D;
 
   constructor(canvas: HTMLCanvasElement, options: NeuralLatticeOptions = {}) {
@@ -151,29 +153,47 @@ export class NeuralLatticeRenderer {
 
   private setupEvents(): void {
     if (!this.options.interactive) return;
+    const { signal } = this.listeners;
 
-    this.canvas.addEventListener("mousemove", (e) => {
-      const rect = this.canvas.getBoundingClientRect();
-      this.mousePos = { x: e.clientX - rect.left, y: e.clientY - rect.top };
-    });
+    this.canvas.addEventListener(
+      "mousemove",
+      (e) => {
+        const rect = this.canvas.getBoundingClientRect();
+        this.mousePos = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      },
+      { signal },
+    );
 
-    this.canvas.addEventListener("mouseleave", () => {
-      this.mousePos = { x: -1000, y: -1000 };
-    });
+    this.canvas.addEventListener(
+      "mouseleave",
+      () => {
+        this.mousePos = { x: -1000, y: -1000 };
+      },
+      { signal },
+    );
 
-    this.canvas.addEventListener("click", (e) => {
-      const rect = this.canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
+    this.canvas.addEventListener(
+      "click",
+      (e) => {
+        const rect = this.canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
 
-      for (const node of this.nodes) {
-        const dx = node.x - x;
-        const dy = node.y - y;
-        if (dx * dx + dy * dy < 90 * 90) {
-          this.stimulateNode(node, 1.0);
+        for (const node of this.nodes) {
+          const dx = node.x - x;
+          const dy = node.y - y;
+          if (dx * dx + dy * dy < 90 * 90) {
+            this.stimulateNode(node, 1.0);
+          }
         }
-      }
-    });
+      },
+      { signal },
+    );
+  }
+
+  /** Removes every listener this renderer added, the global one included. */
+  public destroy(): void {
+    this.listeners.abort();
   }
 
   /** Triggers a synchronous neuro-avalanche cascade across the lattice */
@@ -230,7 +250,7 @@ export class NeuralLatticeRenderer {
     this.updateNodes(deltaTime, cursor);
 
     // 2. Spontaneous biological oscillations
-    if (Math.random() < 0.3 * (this.options.pulseFrequency || 1)) {
+    if (Math.random() < spawnChance(0.3 * (this.options.pulseFrequency || 1), deltaTime)) {
       const randNode = this.nodes[Math.floor(Math.random() * this.nodes.length)];
       if (randNode) this.stimulateNode(randNode, 0.7);
     }

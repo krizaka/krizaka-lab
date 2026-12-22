@@ -1,5 +1,65 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { register } from "node:module";
+
+// The core imports its siblings without an extension (Vite style): resolve them to .ts for node.
+register(
+  "data:text/javascript," +
+    encodeURIComponent(`export async function resolve(s, c, next) {
+      if (s.startsWith("./") && !/\\.[a-z]+$/.test(s)) return next(s + ".ts", c);
+      return next(s, c);
+    }`),
+);
+const { LiquidCausticsRenderer } = await import("../src/core/liquid-caustics.ts");
+const { SovkoraEngineRenderer } = await import("../src/core/sovkora-engine.ts");
+const { NeuralLatticeRenderer } = await import("../src/core/neural-lattice.ts");
+const { MotionController, spawnChance } = await import("../src/core/motion-controller.ts");
+
+const fakeContext = new Proxy(
+  {},
+  {
+    get: (_t, key) =>
+      key === "createLinearGradient" || key === "createRadialGradient"
+        ? () => ({ addColorStop() {} })
+        : key === "measureText"
+          ? () => ({ width: 10 })
+          : () => {},
+    set: () => true,
+  },
+);
+
+function fakeCanvas() {
+  return {
+    clientWidth: 600,
+    clientHeight: 350,
+    getContext: () => fakeContext,
+    addEventListener() {},
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: 600, height: 350 }),
+    closest: () => null,
+    dataset: {},
+    style: {},
+    width: 600,
+    height: 350,
+  };
+}
+
+/** Installs a recording global `addEventListener`/`removeEventListener`, returns the live listeners. */
+function recordGlobalListeners() {
+  const live = new Set();
+  const previous = { add: globalThis.addEventListener, remove: globalThis.removeEventListener };
+  globalThis.addEventListener = (type, fn, opts) => {
+    live.add(type);
+    opts?.signal?.addEventListener("abort", () => live.delete(type));
+  };
+  globalThis.removeEventListener = (type) => live.delete(type);
+  return {
+    live,
+    restore() {
+      globalThis.addEventListener = previous.add;
+      globalThis.removeEventListener = previous.remove;
+    },
+  };
+}
 
 describe("Optics & Snell's Law Refraction Indices", () => {
   const FLUID_REFRACTION_INDICES = {
@@ -60,5 +120,100 @@ describe("Jarvis Tactical Target Lock Threat Levels", () => {
     assert.equal(computeThreat(950), "CRITICAL");
     assert.equal(computeThreat(1450), "ELEVATED");
     assert.equal(computeThreat(2400), "MINIMAL");
+  });
+});
+
+describe("Canvas engines lifecycle and frame-rate independence", () => {
+  it("destroy removes the global listener", () => {
+    const recorder = recordGlobalListeners();
+    try {
+      const renderer = new LiquidCausticsRenderer(fakeCanvas(), { interactive: true });
+      assert.ok(recorder.live.has("mouseup"));
+      renderer.destroy();
+      assert.equal(recorder.live.has("mouseup"), false);
+    } finally {
+      recorder.restore();
+    }
+  });
+
+  it("a hidden tab stops the loop", () => {
+    const listeners = {};
+    const frames = [];
+    const saved = {
+      document: globalThis.document,
+      raf: globalThis.requestAnimationFrame,
+      caf: globalThis.cancelAnimationFrame,
+    };
+    const doc = {
+      hidden: false,
+      documentElement: { dataset: {} },
+      addEventListener: (type, fn) => (listeners[type] = fn),
+    };
+    globalThis.document = doc;
+    globalThis.requestAnimationFrame = (fn) => frames.push(fn);
+    globalThis.cancelAnimationFrame = () => {};
+    try {
+      let renders = 0;
+      const controller = new MotionController({ canvas: fakeCanvas(), onRender: () => renders++ });
+      controller.evaluateLoopState();
+      assert.equal(controller.isHidden(), false);
+      const whileVisible = frames.length;
+      assert.ok(whileVisible > 0, "the loop runs while visible");
+
+      doc.hidden = true;
+      listeners.visibilitychange();
+      frames.splice(0).forEach((fn) => fn(performance.now() + 16));
+      assert.equal(frames.length, 0, "no frame is requested once hidden");
+
+      doc.hidden = false;
+      listeners.visibilitychange();
+      assert.ok(frames.length > 0, "the loop restarts when visible");
+      controller.destroy();
+    } finally {
+      Object.assign(globalThis, { requestAnimationFrame: saved.raf, cancelAnimationFrame: saved.caf });
+      if (saved.document === undefined) delete globalThis.document;
+      else globalThis.document = saved.document;
+    }
+  });
+
+  it("spawn rate does not follow the frame rate", () => {
+    // Statistical check with a seeded generator over the engines' own render path.
+    const countSpawns = (Renderer, options, method, fps) => {
+      const savedRandom = Math.random;
+      const savedWindow = globalThis.window;
+      let state = 987654321;
+      Math.random = () => {
+        // mulberry32
+        state = (state + 0x6d2b79f5) | 0;
+        let t = Math.imul(state ^ (state >>> 15), 1 | state);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+      globalThis.window = globalThis;
+      const original = Renderer.prototype[method];
+      let spawns = 0;
+      try {
+        const renderer = new Renderer(fakeCanvas(), options);
+        renderer[method] = function (...args) {
+          if (method !== "stimulateNode" || args[1] === 0.7) spawns++;
+          return original.apply(this, args);
+        };
+        for (let i = 0; i < 300 * fps; i++) renderer.render(1 / fps, i);
+      } finally {
+        Math.random = savedRandom;
+        globalThis.window = savedWindow;
+      }
+      return spawns;
+    };
+    const cases = [
+      [SovkoraEngineRenderer, { particleDensity: 0.1 }, "emitPacket"],
+      [NeuralLatticeRenderer, { pulseFrequency: 0.15 }, "stimulateNode"],
+    ];
+    for (const [Renderer, options, method] of cases) {
+      const at30 = countSpawns(Renderer, options, method, 30);
+      const at120 = countSpawns(Renderer, options, method, 120);
+      assert.ok(at30 > 0, `${method} spawns`);
+      assert.ok(Math.abs(at30 - at120) / at120 < 0.1, `${method}: ${at30} at 30 fps vs ${at120} at 120 fps`);
+    }
   });
 });

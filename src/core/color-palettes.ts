@@ -3,7 +3,7 @@
  * Conforms with @krizaka/tokens and Krizaka brand identity.
  */
 
-import { ProductId, JarvisTheme } from "./types";
+import type { ProductId, JarvisTheme } from "./types";
 
 export interface BrandColorConfig {
   id: ProductId;

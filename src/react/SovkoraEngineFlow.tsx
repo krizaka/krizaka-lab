@@ -93,6 +93,7 @@ export function SovkoraEngineFlow({
 
     return () => {
       controller.destroy();
+      renderer.destroy();
       rendererRef.current = null;
       controllerRef.current = null;
     };

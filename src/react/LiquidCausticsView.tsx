@@ -76,6 +76,7 @@ export const LiquidCausticsView = forwardRef<LiquidCausticsViewHandle, LiquidCau
 
       return () => {
         controller.destroy();
+        renderer.destroy();
         rendererRef.current = null;
         controllerRef.current = null;
       };
