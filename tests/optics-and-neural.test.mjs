@@ -13,7 +13,8 @@ register(
 const { LiquidCausticsRenderer } = await import("../src/core/liquid-caustics.ts");
 const { SovkoraEngineRenderer } = await import("../src/core/sovkora-engine.ts");
 const { NeuralLatticeRenderer } = await import("../src/core/neural-lattice.ts");
-const { MotionController, spawnChance } = await import("../src/core/motion-controller.ts");
+const { MotionController } = await import("../src/core/motion-controller.ts");
+const { spawnCount } = await import("../src/core/spawn-rate.ts");
 
 const fakeContext = new Proxy(
   {},
@@ -28,12 +29,20 @@ const fakeContext = new Proxy(
   },
 );
 
-function fakeCanvas() {
+/** A canvas stand-in; `listeners` (optional) records the live ones, removed when their signal aborts. */
+function fakeCanvas(listeners = new Set()) {
   return {
     clientWidth: 600,
     clientHeight: 350,
     getContext: () => fakeContext,
-    addEventListener() {},
+    addEventListener(type, fn, opts) {
+      const entry = { type, fn };
+      listeners.add(entry);
+      opts?.signal?.addEventListener("abort", () => listeners.delete(entry));
+    },
+    removeEventListener(type, fn) {
+      for (const entry of listeners) if (entry.type === type && entry.fn === fn) listeners.delete(entry);
+    },
     getBoundingClientRect: () => ({ left: 0, top: 0, width: 600, height: 350 }),
     closest: () => null,
     dataset: {},
@@ -136,6 +145,28 @@ describe("Canvas engines lifecycle and frame-rate independence", () => {
     }
   });
 
+  it("destroy removes the canvas listeners", () => {
+    const savedWindow = globalThis.window;
+    globalThis.window = globalThis;
+    const recorder = recordGlobalListeners();
+    try {
+      for (const Renderer of [LiquidCausticsRenderer, SovkoraEngineRenderer, NeuralLatticeRenderer]) {
+        const listeners = new Set();
+        const renderer = new Renderer(fakeCanvas(listeners), { interactive: true });
+        assert.ok(listeners.size > 0, `${Renderer.name} listens to its canvas`);
+        renderer.destroy();
+        assert.deepEqual(
+          [...listeners].map((l) => l.type),
+          [],
+          `${Renderer.name} leaves no canvas listener`,
+        );
+      }
+    } finally {
+      recorder.restore();
+      globalThis.window = savedWindow;
+    }
+  });
+
   it("a hidden tab stops the loop", () => {
     const listeners = {};
     const frames = [];
@@ -176,6 +207,35 @@ describe("Canvas engines lifecycle and frame-rate independence", () => {
     }
   });
 
+  it("a step spawns its expected count: the whole part, plus one with the chance of the fraction", () => {
+    // 0.4 per reference frame over a 30 fps step: 0.8 expected
+    assert.equal(
+      spawnCount(0.4, 1 / 30, () => 0.79),
+      1,
+    );
+    assert.equal(
+      spawnCount(0.4, 1 / 30, () => 0.81),
+      0,
+    );
+    // 1 per reference frame over a 30 fps step: 2 expected, never a third
+    assert.equal(
+      spawnCount(1, 1 / 30, () => 0),
+      2,
+    );
+    assert.equal(
+      spawnCount(1, 1 / 30, () => 0.99),
+      2,
+    );
+    assert.equal(
+      spawnCount(0, 1 / 30, () => 0),
+      0,
+    );
+    assert.equal(
+      spawnCount(0.4, 0, () => 0),
+      0,
+    );
+  });
+
   it("spawn rate does not follow the frame rate", () => {
     // Statistical check with a seeded generator over the engines' own render path.
     const countSpawns = (Renderer, options, method, fps) => {
@@ -205,15 +265,20 @@ describe("Canvas engines lifecycle and frame-rate independence", () => {
       }
       return spawns;
     };
+    // the defaults every demo runs (1.0), a high density (more than one spawn per frame at 30 fps), and a low value
     const cases = [
+      [SovkoraEngineRenderer, {}, "emitPacket"],
+      [SovkoraEngineRenderer, { particleDensity: 2.5 }, "emitPacket"],
       [SovkoraEngineRenderer, { particleDensity: 0.1 }, "emitPacket"],
+      [NeuralLatticeRenderer, {}, "stimulateNode"],
       [NeuralLatticeRenderer, { pulseFrequency: 0.15 }, "stimulateNode"],
     ];
     for (const [Renderer, options, method] of cases) {
       const at30 = countSpawns(Renderer, options, method, 30);
       const at120 = countSpawns(Renderer, options, method, 120);
-      assert.ok(at30 > 0, `${method} spawns`);
-      assert.ok(Math.abs(at30 - at120) / at120 < 0.1, `${method}: ${at30} at 30 fps vs ${at120} at 120 fps`);
+      const name = `${method} ${JSON.stringify(options)}`;
+      assert.ok(at30 > 0, `${name} spawns`);
+      assert.ok(Math.abs(at30 - at120) / at120 < 0.1, `${name}: ${at30} at 30 fps vs ${at120} at 120 fps`);
     }
   });
 });

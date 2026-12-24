@@ -17,7 +17,7 @@ import type {
   Point2D,
 } from "./types";
 import { PRODUCT_BRANDS } from "./color-palettes";
-import { spawnChance } from "./motion-controller";
+import { spawnCount } from "./spawn-rate";
 
 const DEFAULT_PRODUCTS: Array<{ id: ProductId; name: string; subtitle: string; icon: IconType }> = [
   { id: "verikora", name: "Verikora", subtitle: "Doc AI", icon: "doc" },
@@ -250,7 +250,7 @@ export class SovkoraEngineRenderer {
     );
   }
 
-  /** Removes every listener this renderer added, the global one included. */
+  /** Removes every listener this renderer added to its canvas. */
   public destroy(): void {
     this.listeners.abort();
   }
@@ -391,7 +391,7 @@ export class SovkoraEngineRenderer {
   }
 
   private updateParticles(deltaTime: number): void {
-    this.maybeSpawnPacket(deltaTime);
+    this.spawnPackets(deltaTime);
     const kept: Particle[] = [];
     for (const p of this.particles) {
       p.progress += p.speed * deltaTime;
@@ -409,10 +409,16 @@ export class SovkoraEngineRenderer {
     this.particles = kept;
   }
 
-  private maybeSpawnPacket(deltaTime: number): void {
+  /** Sends this step's packets: 0.4 per reference frame at density 1. */
+  private spawnPackets(deltaTime: number): void {
+    if (!this.sources.some((s) => s.enabled)) return;
     const density = this.options.particleDensity || 1.0;
     const flowMode = this.options.flowMode || "inbound";
-    if (Math.random() >= spawnChance(0.4 * density, deltaTime) || !this.sources.some((s) => s.enabled)) return;
+    for (let left = spawnCount(0.4 * density, deltaTime); left > 0; left--) this.emitRandomPacket(flowMode);
+  }
+
+  /** One packet from a random source, inbound or outbound as the flow mode says. */
+  private emitRandomPacket(flowMode: FlowMode): void {
     const randomSource = Math.floor(Math.random() * this.sources.length);
     const inbound = flowMode === "inbound" || (flowMode === "bidirectional" && Math.random() < 0.6);
     this.emitPacket(randomSource, !inbound);

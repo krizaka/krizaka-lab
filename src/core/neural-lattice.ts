@@ -7,7 +7,7 @@
 
 import type { Point2D } from "./types";
 import { SpringVector2D } from "./spring-physics";
-import { spawnChance } from "./motion-controller";
+import { spawnCount } from "./spawn-rate";
 
 export type CognitiveCluster = "sovkora" | "voice" | "jarvis";
 
@@ -191,7 +191,7 @@ export class NeuralLatticeRenderer {
     );
   }
 
-  /** Removes every listener this renderer added, the global one included. */
+  /** Removes every listener this renderer added to its canvas. */
   public destroy(): void {
     this.listeners.abort();
   }
@@ -249,8 +249,8 @@ export class NeuralLatticeRenderer {
     // 1. Update nodes
     this.updateNodes(deltaTime, cursor);
 
-    // 2. Spontaneous biological oscillations
-    if (Math.random() < spawnChance(0.3 * (this.options.pulseFrequency || 1), deltaTime)) {
+    // 2. Spontaneous biological oscillations, 0.3 per reference frame at pulse frequency 1
+    for (let left = spawnCount(0.3 * (this.options.pulseFrequency || 1), deltaTime); left > 0; left--) {
       const randNode = this.nodes[Math.floor(Math.random() * this.nodes.length)];
       if (randNode) this.stimulateNode(randNode, 0.7);
     }

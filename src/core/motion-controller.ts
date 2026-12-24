@@ -15,14 +15,6 @@ export interface RenderLoopOptions {
   playing?: boolean;
 }
 
-/** Seconds one reference frame lasts (60 fps): the unit a per-frame spawn probability is written in. */
-const REFERENCE_FRAME_SECONDS = 1 / 60;
-
-/** A per-reference-frame probability turned into the chance for a step of `deltaTime` seconds, so the rate per second stays the same at any frame rate. */
-export function spawnChance(perFrameChance: number, deltaTime: number): number {
-  return 1 - (1 - Math.min(Math.max(perFrameChance, 0), 1)) ** (deltaTime / REFERENCE_FRAME_SECONDS);
-}
-
 export class MotionController {
   private readonly canvas: HTMLCanvasElement;
   private readonly onRender: (deltaTime: number, timestamp: number) => void;
