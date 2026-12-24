@@ -123,7 +123,7 @@ function useScenarioRun() {
 }
 
 /** The knobs of a scenario, as its settings table gives them. */
-type ScenarioProps = Readonly<{ v?: Values }>;
+type ScenarioProps = Readonly<{ v?: Values; preview?: boolean }>;
 
 export function Dashboard({ v = {} }: ScenarioProps) {
   const host = useRef<HTMLDivElement>(null);
@@ -515,7 +515,7 @@ const STUDIO = [-73.6005, 45.5229] as const;
 const HOME = [-73.5695, 45.5268] as const;
 const PATH = [STUDIO, [-73.5935, 45.5232], [-73.5862, 45.5159], [-73.5753, 45.5171], HOME] as const;
 
-export function Delivery({ v = {} }: ScenarioProps) {
+export function Delivery({ v = {}, preview = false }: ScenarioProps) {
   const { host, visible, reduce, run, setRun } = useScenarioRun();
   const [eta, setEta] = useState(12);
   const trip = Number(v.tripDuration ?? 6000);
@@ -538,37 +538,49 @@ export function Delivery({ v = {} }: ScenarioProps) {
         }
       >
         <div className="lab-delivery">
-          <Map
-            key={`${run}-${v.duration}-${trip}-${v.easing}`}
-            label={label}
-            center={[-73.585, 45.521]}
-            zoom={13.2}
-            className="lab-map-view"
-            fallback={
-              <StaticMap
-                label={label}
-                center={[-73.585, 45.521]}
-                zoom={13.2}
-                places={[
-                  { position: STUDIO, label: "Bakery" },
-                  { position: HOME, label: "You" },
-                ]}
-              />
-            }
-          >
-            <Route
-              path={PATH}
-              label="The courier's route, 3 km"
-              draw
-              duration={Number(v.duration ?? 1400)}
-              courier
-              tripDuration={trip}
-              easing={String(v.easing ?? "ease-out") as "ease-out" | "linear" | "ease-in-out"}
-              paused={Boolean(v.paused ?? false)}
+          {preview ? (
+            <StaticMap
+              label={label}
+              center={[-73.585, 45.521]}
+              zoom={13.2}
+              places={[
+                { position: STUDIO, label: "Bakery" },
+                { position: HOME, label: "You" },
+              ]}
             />
-            <Marker position={STUDIO} label="Bakery, Saint-Viateur" drop={0} />
-            <Marker position={HOME} label="You, Parc La Fontaine" drop={240} />
-          </Map>
+          ) : (
+            <Map
+              label={label}
+              center={[-73.585, 45.521]}
+              zoom={13.2}
+              className="lab-map-view"
+              fallback={
+                <StaticMap
+                  label={label}
+                  center={[-73.585, 45.521]}
+                  zoom={13.2}
+                  places={[
+                    { position: STUDIO, label: "Bakery" },
+                    { position: HOME, label: "You" },
+                  ]}
+                />
+              }
+            >
+              <Route
+                key={`${run}-${v.duration}-${trip}-${v.easing}`}
+                path={PATH}
+                label="The courier's route, 3 km"
+                draw
+                duration={Number(v.duration ?? 1400)}
+                courier
+                tripDuration={trip}
+                easing={String(v.easing ?? "ease-out") as "ease-out" | "linear" | "ease-in-out"}
+                paused={Boolean(v.paused ?? false)}
+              />
+              <Marker position={STUDIO} label="Bakery, Saint-Viateur" drop={0} />
+              <Marker position={HOME} label="You, Parc La Fontaine" drop={240} />
+            </Map>
+          )}
           <div className="lab-delivery-side">
             <Stat
               label="Arrives in"
@@ -593,7 +605,12 @@ export const SCENARIO_GRID_MIN = 360;
 
 export const SCENARIOS: Record<
   ScenarioId,
-  { title: string; product: string; lead: string; View: (p: { v?: Values; motion?: string }) => ReactNode }
+  {
+    title: string;
+    product: string;
+    lead: string;
+    View: (p: { v?: Values; motion?: string; preview?: boolean }) => ReactNode;
+  }
 > = {
   dashboard: {
     title: "An operations dashboard",
