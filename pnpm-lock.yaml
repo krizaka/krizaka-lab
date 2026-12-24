@@ -15,7 +15,7 @@ importers:
     dependencies:
       '@krizaka/charts':
         specifier: ^1.1.0
-        version: 1.1.0(@krizaka/ui@5.11.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 1.1.0(@krizaka/ui@5.12.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@krizaka/fonts':
         specifier: ^0.5.4
         version: 0.5.4
@@ -29,14 +29,14 @@ importers:
         specifier: ^0.4.0
         version: 0.4.0(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1)
       '@krizaka/tailwind':
-        specifier: ^5.11.1
-        version: 5.11.1(@krizaka/tokens@5.11.1)(@krizaka/ui@5.11.1)(tailwindcss@4.3.3)
+        specifier: ^5.12.0
+        version: 5.12.0(@krizaka/tokens@5.12.0)(@krizaka/ui@5.12.0)(tailwindcss@4.3.3)
       '@krizaka/tokens':
-        specifier: ^5.11.1
-        version: 5.11.1
+        specifier: ^5.12.0
+        version: 5.12.0
       '@krizaka/ui':
-        specifier: ^5.11.1
-        version: 5.11.1(@krizaka/query@0.4.0(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1))(@krizaka/tailwind@5.11.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(maplibre-gl@6.11.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.3)
+        specifier: ^5.12.0
+        version: 5.12.0(@krizaka/query@0.4.0(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1))(@krizaka/tailwind@5.12.0)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(maplibre-gl@6.11.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.3)
       maplibre-gl:
         specifier: 6.11.2
         version: 6.11.2
@@ -555,26 +555,26 @@ packages:
       pg:
         optional: true
 
-  '@krizaka/tailwind@5.11.1':
-    resolution: {integrity: sha512-12k5j05yiK3USA9PWu4KDRNtUOC6NEyiZ6poYuHX6JkoGb6vEWxvrSZuM1e2u8hbushhY1jH0977EzA/aAVQkA==}
+  '@krizaka/tailwind@5.12.0':
+    resolution: {integrity: sha512-dlzSG55aFjLE8Ji2taFlc+tgwHN27kDh41q18Fi+ScS9jXmxexvNEBPWn5F8E3lo75TUB2JFiaOM22wUhrWiNg==}
     engines: {node: '>=22'}
     peerDependencies:
-      '@krizaka/tokens': ^5.11.1
-      '@krizaka/ui': ^5.11.1
+      '@krizaka/tokens': ^5.12.0
+      '@krizaka/ui': ^5.12.0
       tailwindcss: ^4.1
 
-  '@krizaka/tokens@5.11.1':
-    resolution: {integrity: sha512-N4tzJ+rscoIxBCbGxi8TUQtm0xp8mDyVFzH0xTku6KRIHYSP1ykjVwX70B8l1pDf5TWGY49OaSmQb/BPS1e1Lw==}
+  '@krizaka/tokens@5.12.0':
+    resolution: {integrity: sha512-aikOIPby85mwDv1f1cTdiKtzqh7VfC0Whn5hyvs+WPsjVwdHLcff5CNn2lzBz9g5fWK7ScnReVmjGiZ9Z2sySA==}
     engines: {node: '>=22'}
 
-  '@krizaka/ui@5.11.1':
-    resolution: {integrity: sha512-Ffgdxpwrzfrs3NuwXn/G2EkbjQG14HfiujEQy7M3PJBqV2sDB6Yv85XHYO0G5I1JfY93PeNmcc2/K4ZAFR4BMw==}
+  '@krizaka/ui@5.12.0':
+    resolution: {integrity: sha512-xBkEstGgRhp8rWedlWb8q0RinGFqnhlfP82+lUphK++VGF/imP/jAnrT7Is8saQnFK6dCRsGDCSPWb7HE8Wvfg==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
       '@krizaka/architecture': '>=0.3.0'
       '@krizaka/query': '>=0.4.0'
-      '@krizaka/tailwind': '>=5.11.1'
+      '@krizaka/tailwind': '>=5.12.0'
       '@maplibre/maplibre-react-native': '>=11'
       '@shopify/flash-list': '>=2'
       expo-camera: '>=16'
@@ -3213,10 +3213,10 @@ snapshots:
       '@solid-primitives/utils': 6.4.1(solid-js@1.9.19)
       solid-js: 1.9.19
 
-  '@krizaka/charts@1.1.0(@krizaka/ui@5.11.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@krizaka/charts@1.1.0(@krizaka/ui@5.12.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@krizaka/intl': 0.4.1
-      '@krizaka/ui': 5.11.1(@krizaka/query@0.4.0(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1))(@krizaka/tailwind@5.11.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(maplibre-gl@6.11.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.3)
+      '@krizaka/ui': 5.12.0(@krizaka/query@0.4.0(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1))(@krizaka/tailwind@5.12.0)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(maplibre-gl@6.11.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.3)
       d3-geo: 3.1.1
       echarts: 6.1.0
       react: 19.3.1
@@ -3285,21 +3285,21 @@ snapshots:
 
   '@krizaka/realtime@0.2.2': {}
 
-  '@krizaka/tailwind@5.11.1(@krizaka/tokens@5.11.1)(@krizaka/ui@5.11.1)(tailwindcss@4.3.3)':
+  '@krizaka/tailwind@5.12.0(@krizaka/tokens@5.12.0)(@krizaka/ui@5.12.0)(tailwindcss@4.3.3)':
     dependencies:
-      '@krizaka/tokens': 5.11.1
-      '@krizaka/ui': 5.11.1(@krizaka/query@0.4.0(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1))(@krizaka/tailwind@5.11.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(maplibre-gl@6.11.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.3)
+      '@krizaka/tokens': 5.12.0
+      '@krizaka/ui': 5.12.0(@krizaka/query@0.4.0(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1))(@krizaka/tailwind@5.12.0)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(maplibre-gl@6.11.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.3)
       tailwindcss: 4.3.3
 
-  '@krizaka/tokens@5.11.1': {}
+  '@krizaka/tokens@5.12.0': {}
 
-  '@krizaka/ui@5.11.1(@krizaka/query@0.4.0(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1))(@krizaka/tailwind@5.11.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(maplibre-gl@6.11.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.3)':
+  '@krizaka/ui@5.12.0(@krizaka/query@0.4.0(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1))(@krizaka/tailwind@5.12.0)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(maplibre-gl@6.11.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.3)':
     dependencies:
       '@krizaka/icons': 0.12.0(react@19.3.1)
       '@krizaka/intl': 0.4.1
       '@krizaka/organize': 0.4.0
       '@krizaka/pacer': 0.2.2(react@19.3.1)
-      '@krizaka/tokens': 5.11.1
+      '@krizaka/tokens': 5.12.0
       '@protomaps/basemaps': 5.7.2
       '@tanstack/highlight': 1.1.0
       '@tanstack/markdown': 1.0.0(react@19.3.1)
@@ -3317,7 +3317,7 @@ snapshots:
       zod: 4.6.7
     optionalDependencies:
       '@krizaka/query': 0.4.0(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1)
-      '@krizaka/tailwind': 5.11.1(@krizaka/tokens@5.11.1)(@krizaka/ui@5.11.1)(tailwindcss@4.3.3)
+      '@krizaka/tailwind': 5.12.0(@krizaka/tokens@5.12.0)(@krizaka/ui@5.12.0)(tailwindcss@4.3.3)
       maplibre-gl: 6.11.2
       react-dom: 19.3.1(react@19.3.1)
       tailwindcss: 4.3.3
