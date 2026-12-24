@@ -526,6 +526,19 @@ export function Delivery({ v = {}, preview = false }: ScenarioProps) {
     return () => globalThis.clearInterval(timer);
   }, [visible, reduce, run, trip]);
   const label = "An order from the bakery on Saint-Viateur to Parc La Fontaine";
+  // the still map: the home's preview (sized as the map: className), and the live map's fallback (inside the map's own box)
+  const stillMap = (className?: string) => (
+    <StaticMap
+      className={className}
+      label={label}
+      center={[-73.585, 45.521]}
+      zoom={13.2}
+      places={[
+        { position: STUDIO, label: "Bakery" },
+        { position: HOME, label: "You" },
+      ]}
+    />
+  );
   return (
     <div ref={host} data-motion-scope="">
       <Screen
@@ -539,33 +552,9 @@ export function Delivery({ v = {}, preview = false }: ScenarioProps) {
       >
         <div className="lab-delivery">
           {preview ? (
-            <StaticMap
-              label={label}
-              center={[-73.585, 45.521]}
-              zoom={13.2}
-              places={[
-                { position: STUDIO, label: "Bakery" },
-                { position: HOME, label: "You" },
-              ]}
-            />
+            stillMap("lab-map-view")
           ) : (
-            <Map
-              label={label}
-              center={[-73.585, 45.521]}
-              zoom={13.2}
-              className="lab-map-view"
-              fallback={
-                <StaticMap
-                  label={label}
-                  center={[-73.585, 45.521]}
-                  zoom={13.2}
-                  places={[
-                    { position: STUDIO, label: "Bakery" },
-                    { position: HOME, label: "You" },
-                  ]}
-                />
-              }
-            >
+            <Map label={label} center={[-73.585, 45.521]} zoom={13.2} className="lab-map-view" fallback={stillMap()}>
               <Route
                 key={`${run}-${v.duration}-${trip}-${v.easing}`}
                 path={PATH}
