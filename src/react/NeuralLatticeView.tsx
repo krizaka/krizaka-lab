@@ -75,6 +75,7 @@ export const NeuralLatticeView = forwardRef<NeuralLatticeViewHandle, NeuralLatti
 
     return () => {
       controller.destroy();
+      renderer.destroy();
       rendererRef.current = null;
       controllerRef.current = null;
     };

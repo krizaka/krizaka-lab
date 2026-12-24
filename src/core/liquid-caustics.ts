@@ -5,7 +5,7 @@
  * 100% self-contained in krizaka-lab.
  */
 
-import { Point2D } from "./types";
+import type { Point2D } from "./types";
 import { SpringVector2D } from "./spring-physics";
 
 export type CausticPalette = "obsidian" | "prussian" | "sage" | "amber";
@@ -100,6 +100,7 @@ export class LiquidCausticsRenderer {
   private mousePos: Point2D = { x: -1000, y: -1000 };
   private isPointerDown = false;
   private lastEmitTime = 0;
+  private readonly listeners = new AbortController();
 
   constructor(canvas: HTMLCanvasElement, options: CausticsOptions = {}) {
     this.canvas = canvas;
@@ -135,6 +136,7 @@ export class LiquidCausticsRenderer {
 
   private setupEvents(): void {
     if (!this.options.interactive) return;
+    const { signal } = this.listeners;
 
     const onMove = (x: number, y: number) => {
       this.mousePos = { x, y };
@@ -146,31 +148,56 @@ export class LiquidCausticsRenderer {
       }
     };
 
-    this.canvas.addEventListener("mousemove", (e) => {
-      const rect = this.canvas.getBoundingClientRect();
-      onMove(e.clientX - rect.left, e.clientY - rect.top);
-    });
-
-    this.canvas.addEventListener("touchmove", (e) => {
-      if (e.touches[0]) {
+    this.canvas.addEventListener(
+      "mousemove",
+      (e) => {
         const rect = this.canvas.getBoundingClientRect();
-        onMove(e.touches[0].clientX - rect.left, e.touches[0].clientY - rect.top);
-      }
-    });
+        onMove(e.clientX - rect.left, e.clientY - rect.top);
+      },
+      { signal },
+    );
 
-    this.canvas.addEventListener("mousedown", (e) => {
-      this.isPointerDown = true;
-      const rect = this.canvas.getBoundingClientRect();
-      this.addRipple(e.clientX - rect.left, e.clientY - rect.top, 1.8);
-    });
+    this.canvas.addEventListener(
+      "touchmove",
+      (e) => {
+        if (e.touches[0]) {
+          const rect = this.canvas.getBoundingClientRect();
+          onMove(e.touches[0].clientX - rect.left, e.touches[0].clientY - rect.top);
+        }
+      },
+      { signal },
+    );
 
-    globalThis.addEventListener("mouseup", () => {
-      this.isPointerDown = false;
-    });
+    this.canvas.addEventListener(
+      "mousedown",
+      (e) => {
+        this.isPointerDown = true;
+        const rect = this.canvas.getBoundingClientRect();
+        this.addRipple(e.clientX - rect.left, e.clientY - rect.top, 1.8);
+      },
+      { signal },
+    );
 
-    this.canvas.addEventListener("mouseleave", () => {
-      this.mousePos = { x: -1000, y: -1000 };
-    });
+    globalThis.addEventListener(
+      "mouseup",
+      () => {
+        this.isPointerDown = false;
+      },
+      { signal },
+    );
+
+    this.canvas.addEventListener(
+      "mouseleave",
+      () => {
+        this.mousePos = { x: -1000, y: -1000 };
+      },
+      { signal },
+    );
+  }
+
+  /** Removes every listener this renderer added, the global one included. */
+  public destroy(): void {
+    this.listeners.abort();
   }
 
   public addRipple(x: number, y: number, strength = 1.0): void {

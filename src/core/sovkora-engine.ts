@@ -5,7 +5,7 @@
  * 100% self-contained in krizaka-lab.
  */
 
-import {
+import type {
   ProductId,
   ProductSourceNode,
   Particle,
@@ -17,6 +17,7 @@ import {
   Point2D,
 } from "./types";
 import { PRODUCT_BRANDS } from "./color-palettes";
+import { spawnChance } from "./motion-controller";
 
 const DEFAULT_PRODUCTS: Array<{ id: ProductId; name: string; subtitle: string; icon: IconType }> = [
   { id: "verikora", name: "Verikora", subtitle: "Doc AI", icon: "doc" },
@@ -69,6 +70,7 @@ export class SovkoraEngineRenderer {
 
   private time = 0;
   private totalRequests = 1420;
+  private readonly listeners = new AbortController();
 
   constructor(canvas: HTMLCanvasElement, options: SovkoraEngineOptions = {}) {
     this.canvas = canvas;
@@ -184,55 +186,73 @@ export class SovkoraEngineRenderer {
 
   private setupEvents(): void {
     if (!this.options.interactive) return;
+    const { signal } = this.listeners;
 
-    this.canvas.addEventListener("mousemove", (e) => {
-      const rect = this.canvas.getBoundingClientRect();
-      this.mouseX = e.clientX - rect.left;
-      this.mouseY = e.clientY - rect.top;
-      this.isHovered = true;
+    this.canvas.addEventListener(
+      "mousemove",
+      (e) => {
+        const rect = this.canvas.getBoundingClientRect();
+        this.mouseX = e.clientX - rect.left;
+        this.mouseY = e.clientY - rect.top;
+        this.isHovered = true;
 
-      let found: ProductId | null = null;
-      for (const src of this.sources) {
-        if (!src.enabled) continue;
-        const dx = this.mouseX - src.x;
-        const dy = this.mouseY - src.y;
-        if (dx * dx + dy * dy < 22 * 22) {
-          found = src.id;
-          break;
-        }
-      }
-      this.hoveredSourceId = found;
-      if (this.options.onSelectSource) {
-        this.options.onSelectSource(found);
-      }
-    });
-
-    this.canvas.addEventListener("click", (e) => {
-      const rect = this.canvas.getBoundingClientRect();
-      const clickX = e.clientX - rect.left;
-      const clickY = e.clientY - rect.top;
-
-      for (const src of this.sources) {
-        const dx = clickX - src.x;
-        const dy = clickY - src.y;
-        if (dx * dx + dy * dy < 24 * 24) {
-          if (this.options.onNodeClick) {
-            this.options.onNodeClick(src);
+        let found: ProductId | null = null;
+        for (const src of this.sources) {
+          if (!src.enabled) continue;
+          const dx = this.mouseX - src.x;
+          const dy = this.mouseY - src.y;
+          if (dx * dx + dy * dy < 22 * 22) {
+            found = src.id;
+            break;
           }
-          break;
         }
-      }
-    });
+        this.hoveredSourceId = found;
+        if (this.options.onSelectSource) {
+          this.options.onSelectSource(found);
+        }
+      },
+      { signal },
+    );
 
-    this.canvas.addEventListener("mouseleave", () => {
-      this.mouseX = -1000;
-      this.mouseY = -1000;
-      this.isHovered = false;
-      this.hoveredSourceId = null;
-      if (this.options.onSelectSource) {
-        this.options.onSelectSource(null);
-      }
-    });
+    this.canvas.addEventListener(
+      "click",
+      (e) => {
+        const rect = this.canvas.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const clickY = e.clientY - rect.top;
+
+        for (const src of this.sources) {
+          const dx = clickX - src.x;
+          const dy = clickY - src.y;
+          if (dx * dx + dy * dy < 24 * 24) {
+            if (this.options.onNodeClick) {
+              this.options.onNodeClick(src);
+            }
+            break;
+          }
+        }
+      },
+      { signal },
+    );
+
+    this.canvas.addEventListener(
+      "mouseleave",
+      () => {
+        this.mouseX = -1000;
+        this.mouseY = -1000;
+        this.isHovered = false;
+        this.hoveredSourceId = null;
+        if (this.options.onSelectSource) {
+          this.options.onSelectSource(null);
+        }
+      },
+      { signal },
+    );
+  }
+
+  /** Removes every listener this renderer added, the global one included. */
+  public destroy(): void {
+    this.listeners.abort();
   }
 
   public emitPacket(sourceIndex: number, isOutbound = false): void {
@@ -371,7 +391,7 @@ export class SovkoraEngineRenderer {
   }
 
   private updateParticles(deltaTime: number): void {
-    this.maybeSpawnPacket();
+    this.maybeSpawnPacket(deltaTime);
     const kept: Particle[] = [];
     for (const p of this.particles) {
       p.progress += p.speed * deltaTime;
@@ -389,10 +409,10 @@ export class SovkoraEngineRenderer {
     this.particles = kept;
   }
 
-  private maybeSpawnPacket(): void {
+  private maybeSpawnPacket(deltaTime: number): void {
     const density = this.options.particleDensity || 1.0;
     const flowMode = this.options.flowMode || "inbound";
-    if (Math.random() >= 0.4 * density || !this.sources.some((s) => s.enabled)) return;
+    if (Math.random() >= spawnChance(0.4 * density, deltaTime) || !this.sources.some((s) => s.enabled)) return;
     const randomSource = Math.floor(Math.random() * this.sources.length);
     const inbound = flowMode === "inbound" || (flowMode === "bidirectional" && Math.random() < 0.6);
     this.emitPacket(randomSource, !inbound);
