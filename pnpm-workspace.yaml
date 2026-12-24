@@ -8,3 +8,5 @@ onlyBuiltDependencies:
 # Security pins for vulnerable transitive deps that Dependabot cannot move (a parent pins the major).
 overrides:
   "minimatch@>=7.0.0 <11.0.10": "11.0.10" # GHSA-g3hv-75wg-m249, GHSA-cf2h-pxjq-68xw: no fix before 11.0.7 (via eslint, typescript-eslint)
+  "semver@>=6.0.0 <6.3.2": "6.3.2" # GHSA-rfgr-cjwv-66j6 (via @babel/core)
+  "semver@>=7.0.0 <7.8.6": "7.8.6" # GHSA-rfgr-cjwv-66j6 (via typescript-eslint)
