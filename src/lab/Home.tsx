@@ -70,7 +70,7 @@ export function Home() {
                 cta="Open the screen"
                 extra={
                   <div className="lab-preview lab-preview-screen" inert aria-hidden>
-                    <View />
+                    <View preview />
                   </div>
                 }
                 linkAs={LabLink}
