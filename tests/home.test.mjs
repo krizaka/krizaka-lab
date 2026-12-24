@@ -1,5 +1,6 @@
 /* The home's first screen and its scenario grid. The lead is one sentence and the hero opens the first guide (read from
-   the guides list); in a real browser, no row of the scenario grid holds a single card at 1440 (nor at 1280). The browser
+   the guides list); in a real browser, no row of the scenario grid holds a single card at 1440 (nor at 1280), and the
+   Delivery card previews its still map at the map's height with no live map engine (krizaka-internal#7930). The browser
    part serves dist-demo (pnpm build) and is skipped only when there is no build or no browser. */
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
@@ -37,26 +38,23 @@ const deliverySource = scenarios.slice(
   scenarios.indexOf("/** The scenario cards' narrowest column"),
 );
 
+/** The opening tag of the first `<name …>` element in `source` (the source checks below are a fast extra; the browser block proves the home). */
+const openingTag = (source, name) => source.match(new RegExp(`<${name}\\b[^>]*>`))?.[0] ?? "";
+
 test("the home mounts no live map", () => {
   // the home hands every scenario view the preview flag, inert and hidden from assistive tech
   assert.match(home, /<View preview \/>/);
-  // Delivery draws its StaticMap alone when previewing: the live <Map> sits only in the other branch
-  assert.match(deliverySource, /preview\s*\?\s*\(\s*<StaticMap/);
+  // Delivery draws its still map alone when previewing: the live <Map> sits only in the other branch
+  assert.match(deliverySource, /preview\s*\?\s*\(\s*stillMap\("lab-map-view"\)\s*\)/);
   assert.equal(deliverySource.match(/<Map\b/g)?.length, 1);
-  assert.ok(deliverySource.indexOf("<StaticMap") < deliverySource.indexOf("<Map"));
+  assert.equal(deliverySource.match(/<StaticMap\b/g)?.length, 1);
+  // the fallback sits inside the map's own box: no second size class (scripts/check-maps.mjs reads one .lab-map-view)
+  assert.match(openingTag(deliverySource, "Map"), /fallback=\{stillMap\(\)\}/);
 });
 
 test("a replay keeps the map", () => {
-  const mapTag = deliverySource.slice(
-    deliverySource.indexOf("<Map\n"),
-    deliverySource.indexOf(">", deliverySource.indexOf('className="lab-map-view"')),
-  );
-  assert.doesNotMatch(mapTag, /\bkey=/);
-  const routeTag = deliverySource.slice(
-    deliverySource.indexOf("<Route"),
-    deliverySource.indexOf("/>", deliverySource.indexOf("<Route")),
-  );
-  assert.match(routeTag, /key=\{`\$\{run\}-\$\{v\.duration\}-\$\{trip\}-\$\{v\.easing\}`\}/);
+  assert.doesNotMatch(openingTag(deliverySource, "Map"), /\bkey=/);
+  assert.match(openingTag(deliverySource, "Route"), /key=\{`\$\{run\}-\$\{v\.duration\}-\$\{trip\}-\$\{v\.easing\}`\}/);
 });
 
 const MIME = {
@@ -136,6 +134,56 @@ describe("the scenario grid in a real browser", { skip: !existsSync(dist) && "no
     await browser?.close();
     server?.closeAllConnections();
     await new Promise((r) => server?.close(r));
+  });
+
+  /** The Delivery card's still map, inside the home's inert preview. */
+  const deliveryPreviewMap = (page) => page.locator('.lab-preview .lab-delivery [role="img"]');
+
+  describe("the delivery preview keeps the map's height", () => {
+    for (const width of [390, 1280])
+      test(`at ${width}px`, async () => {
+        const page = await browser.newPage({ viewport: { width, height: 900 } });
+        try {
+          await page.goto(`${base}/`, { waitUntil: "domcontentloaded" });
+          const map = deliveryPreviewMap(page);
+          await map.waitFor({ state: "attached" });
+          const box = await map.evaluate((el) => ({
+            shown: el.getBoundingClientRect().height,
+            laidOut: el.offsetHeight,
+            minHeight: Number.parseFloat(getComputedStyle(el).minHeight) || 0,
+          }));
+          assert.ok(box.shown > 0, `the still map is ${box.shown}px tall on screen`);
+          // the map's size class (.lab-map-view) is on the still map, and the grid honours its height
+          assert.ok(box.minHeight > 0, "the still map carries the map's size class");
+          assert.ok(
+            box.laidOut >= box.minHeight,
+            `laid out ${box.laidOut}px, the map's height is at least ${box.minHeight}px`,
+          );
+        } finally {
+          await page.close();
+        }
+      });
+  });
+
+  describe("the home mounts no live map in a browser", () => {
+    for (const width of [390, 1280])
+      test(`at ${width}px`, async () => {
+        const page = await browser.newPage({ viewport: { width, height: 900 } });
+        const fetched = [];
+        page.on("request", (request) => fetched.push(request.url()));
+        try {
+          await page.goto(`${base}/`, { waitUntil: "load" });
+          await deliveryPreviewMap(page).scrollIntoViewIfNeeded();
+          await page.waitForLoadState("networkidle");
+          assert.equal(await page.locator(".maplibregl-canvas").count(), 0);
+          assert.deepEqual(
+            fetched.filter((url) => /maplibre|pmtiles/i.test(url)),
+            [],
+          );
+        } finally {
+          await page.close();
+        }
+      });
   });
 
   for (const width of [1440, 1280])
