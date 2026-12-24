@@ -5,7 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  minimatch@>=7.0.0 <11.0.1: 11.0.4
+  minimatch@>=7.0.0 <11.0.10: 11.0.10
 
 importers:
 
@@ -13,7 +13,7 @@ importers:
     dependencies:
       '@krizaka/charts':
         specifier: ^1.1.0
-        version: 1.1.0(@krizaka/ui@5.11.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 1.1.0(@krizaka/ui@5.11.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@krizaka/fonts':
         specifier: ^0.5.4
         version: 0.5.4
@@ -27,14 +27,14 @@ importers:
         specifier: ^0.4.0
         version: 0.4.0(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1)
       '@krizaka/tailwind':
-        specifier: ^5.11.0
-        version: 5.11.0(@krizaka/tokens@5.11.0)(@krizaka/ui@5.11.0)(tailwindcss@4.3.3)
+        specifier: ^5.11.1
+        version: 5.11.1(@krizaka/tokens@5.11.1)(@krizaka/ui@5.11.1)(tailwindcss@4.3.3)
       '@krizaka/tokens':
-        specifier: ^5.11.0
-        version: 5.11.0
+        specifier: ^5.11.1
+        version: 5.11.1
       '@krizaka/ui':
-        specifier: ^5.11.0
-        version: 5.11.0(@krizaka/query@0.4.0(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1))(@krizaka/tailwind@5.11.0)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(maplibre-gl@6.11.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.3)
+        specifier: ^5.11.1
+        version: 5.11.1(@krizaka/query@0.4.0(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1))(@krizaka/tailwind@5.11.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(maplibre-gl@6.11.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.3)
       maplibre-gl:
         specifier: 6.11.2
         version: 6.11.2
@@ -412,9 +412,6 @@ packages:
   '@internationalized/number@3.6.9':
     resolution: {integrity: sha512-GgWy2caO/+hV9sT/oCTWGHvbjmJMPT9kkXzoKRLnkEq7adghhR7UprhvY9sXrKfrp3NcDfhF6QQHXR1KfQbB8g==}
 
-  '@isaacs/nonrecursive-glob-match@1.0.3':
-    resolution: {integrity: sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==}
-
   '@isaacs/nonrecursive-glob-match@1.1.0':
     resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
 
@@ -556,26 +553,26 @@ packages:
       pg:
         optional: true
 
-  '@krizaka/tailwind@5.11.0':
-    resolution: {integrity: sha512-bqaeJhjxUnu1uCganzF0MSkKKkmApKIgxj9j/567qxe94EvmrWgmwNTrbrJLZcLd0D70lSEhV6enSOoaCyN3Mg==}
+  '@krizaka/tailwind@5.11.1':
+    resolution: {integrity: sha512-12k5j05yiK3USA9PWu4KDRNtUOC6NEyiZ6poYuHX6JkoGb6vEWxvrSZuM1e2u8hbushhY1jH0977EzA/aAVQkA==}
     engines: {node: '>=22'}
     peerDependencies:
-      '@krizaka/tokens': ^5.11.0
-      '@krizaka/ui': ^5.11.0
+      '@krizaka/tokens': ^5.11.1
+      '@krizaka/ui': ^5.11.1
       tailwindcss: ^4.1
 
-  '@krizaka/tokens@5.11.0':
-    resolution: {integrity: sha512-W0k/mBhYTR894z7leYD/uYeatO6ekcgSXkKM+Dw8kXuDWAAK3Puikal4lD749PxglWzlSh8LBIx81g3Xrw0z+g==}
+  '@krizaka/tokens@5.11.1':
+    resolution: {integrity: sha512-N4tzJ+rscoIxBCbGxi8TUQtm0xp8mDyVFzH0xTku6KRIHYSP1ykjVwX70B8l1pDf5TWGY49OaSmQb/BPS1e1Lw==}
     engines: {node: '>=22'}
 
-  '@krizaka/ui@5.11.0':
-    resolution: {integrity: sha512-IKisjIccPhOECpgTCviRVR/ixoQUrRdNZd4GnCTKzBOYFThkUPPCGc906j3StLjj4nGUeu3rX56olbkywzwQFg==}
+  '@krizaka/ui@5.11.1':
+    resolution: {integrity: sha512-Ffgdxpwrzfrs3NuwXn/G2EkbjQG14HfiujEQy7M3PJBqV2sDB6Yv85XHYO0G5I1JfY93PeNmcc2/K4ZAFR4BMw==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
       '@krizaka/architecture': '>=0.3.0'
       '@krizaka/query': '>=0.4.0'
-      '@krizaka/tailwind': '>=5.11.0'
+      '@krizaka/tailwind': '>=5.11.1'
       '@maplibre/maplibre-react-native': '>=11'
       '@shopify/flash-list': '>=2'
       expo-camera: '>=16'
@@ -1924,10 +1921,6 @@ packages:
   bidi-js@1.1.0:
     resolution: {integrity: sha512-fX1Onk0tdVPC7obPWB5EbJ1z7NVhLq4m2xZLq2YXBkxzMXIGRpNMU88n0EPgWseKl12J7zXs7qrDxPK4sRs2fg==}
 
-  brace-expansion@5.0.12:
-    resolution: {integrity: sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==}
-    engines: {node: 20 || >=22}
-
   brace-expansion@5.1.2:
     resolution: {integrity: sha512-ELhY3JEerIBbhgW+rh0/8glkZAaMqn1x3BAvp3yTULSEGozMK/5PT6WTdBgsdvJqwwmv7MAQNOydfYbvK1Vgfw==}
     engines: {node: 20 || >=22}
@@ -2401,10 +2394,6 @@ packages:
 
   minimatch@11.0.10:
     resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
-    engines: {node: 20 || >=22}
-
-  minimatch@11.0.4:
-    resolution: {integrity: sha512-/UJ1dEoVQTjPNDh6SGlUo+ueLMmoHTas4q+8yaAR/5t6nLAIiBDJtoYUh20IYleix7ehiQkgczb84PE3uzHkxg==}
     engines: {node: 20 || >=22}
 
   minimist@1.2.8:
@@ -3171,8 +3160,6 @@ snapshots:
     dependencies:
       '@swc/helpers': 0.5.24
 
-  '@isaacs/nonrecursive-glob-match@1.0.3': {}
-
   '@isaacs/nonrecursive-glob-match@1.1.0': {}
 
   '@jridgewell/gen-mapping@0.3.13':
@@ -3224,10 +3211,10 @@ snapshots:
       '@solid-primitives/utils': 6.4.1(solid-js@1.9.19)
       solid-js: 1.9.19
 
-  '@krizaka/charts@1.1.0(@krizaka/ui@5.11.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@krizaka/charts@1.1.0(@krizaka/ui@5.11.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@krizaka/intl': 0.4.1
-      '@krizaka/ui': 5.11.0(@krizaka/query@0.4.0(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1))(@krizaka/tailwind@5.11.0)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(maplibre-gl@6.11.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.3)
+      '@krizaka/ui': 5.11.1(@krizaka/query@0.4.0(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1))(@krizaka/tailwind@5.11.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(maplibre-gl@6.11.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.3)
       d3-geo: 3.1.1
       echarts: 6.1.0
       react: 19.3.1
@@ -3296,21 +3283,21 @@ snapshots:
 
   '@krizaka/realtime@0.2.2': {}
 
-  '@krizaka/tailwind@5.11.0(@krizaka/tokens@5.11.0)(@krizaka/ui@5.11.0)(tailwindcss@4.3.3)':
+  '@krizaka/tailwind@5.11.1(@krizaka/tokens@5.11.1)(@krizaka/ui@5.11.1)(tailwindcss@4.3.3)':
     dependencies:
-      '@krizaka/tokens': 5.11.0
-      '@krizaka/ui': 5.11.0(@krizaka/query@0.4.0(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1))(@krizaka/tailwind@5.11.0)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(maplibre-gl@6.11.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.3)
+      '@krizaka/tokens': 5.11.1
+      '@krizaka/ui': 5.11.1(@krizaka/query@0.4.0(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1))(@krizaka/tailwind@5.11.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(maplibre-gl@6.11.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.3)
       tailwindcss: 4.3.3
 
-  '@krizaka/tokens@5.11.0': {}
+  '@krizaka/tokens@5.11.1': {}
 
-  '@krizaka/ui@5.11.0(@krizaka/query@0.4.0(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1))(@krizaka/tailwind@5.11.0)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(maplibre-gl@6.11.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.3)':
+  '@krizaka/ui@5.11.1(@krizaka/query@0.4.0(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1))(@krizaka/tailwind@5.11.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(maplibre-gl@6.11.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.3)':
     dependencies:
       '@krizaka/icons': 0.12.0(react@19.3.1)
       '@krizaka/intl': 0.4.1
       '@krizaka/organize': 0.4.0
       '@krizaka/pacer': 0.2.2(react@19.3.1)
-      '@krizaka/tokens': 5.11.0
+      '@krizaka/tokens': 5.11.1
       '@protomaps/basemaps': 5.7.2
       '@tanstack/highlight': 1.1.0
       '@tanstack/markdown': 1.0.0(react@19.3.1)
@@ -3328,7 +3315,7 @@ snapshots:
       zod: 4.6.7
     optionalDependencies:
       '@krizaka/query': 0.4.0(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1)
-      '@krizaka/tailwind': 5.11.0(@krizaka/tokens@5.11.0)(@krizaka/ui@5.11.0)(tailwindcss@4.3.3)
+      '@krizaka/tailwind': 5.11.1(@krizaka/tokens@5.11.1)(@krizaka/ui@5.11.1)(tailwindcss@4.3.3)
       maplibre-gl: 6.11.2
       react-dom: 19.3.1(react@19.3.1)
       tailwindcss: 4.3.3
@@ -4576,7 +4563,7 @@ snapshots:
       '@typescript-eslint/types': 8.72.1
       '@typescript-eslint/visitor-keys': 8.72.1
       debug: 4.4.3
-      minimatch: 11.0.4
+      minimatch: 11.0.10
       semver: 7.8.5
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@5.9.3)
@@ -4650,10 +4637,6 @@ snapshots:
   bidi-js@1.1.0:
     dependencies:
       require-from-string: 2.0.2
-
-  brace-expansion@5.0.12:
-    dependencies:
-      balanced-match: 4.0.4
 
   brace-expansion@5.1.2:
     dependencies:
@@ -4836,7 +4819,7 @@ snapshots:
       globals: 17.13.0
       jsx-ast-utils-x: 0.1.0
       lodash.merge: 4.6.2
-      minimatch: 11.0.4
+      minimatch: 11.0.10
       scslre: 0.3.0
       semver: 7.8.5
       ts-api-utils: 2.5.0(typescript@5.9.3)
@@ -4883,7 +4866,7 @@ snapshots:
       imurmurhash: 0.1.4
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
-      minimatch: 11.0.4
+      minimatch: 11.0.10
       natural-compare: 1.4.0
       optionator: 0.9.4
     optionalDependencies:
@@ -5137,11 +5120,6 @@ snapshots:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.1.2
-
-  minimatch@11.0.4:
-    dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.0.3
-      brace-expansion: 5.0.12
 
   minimist@1.2.8: {}
 
