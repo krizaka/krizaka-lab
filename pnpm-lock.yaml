@@ -45,8 +45,8 @@ importers:
         version: 4.5.0
     devDependencies:
       '@krizaka/config':
-        specifier: ^0.17.0
-        version: 0.17.0(eslint@10.13.0(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint@10.13.0(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@tailwindcss/vite':
         specifier: ^4.0.0
         version: 4.3.3(vite@6.4.6(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1))
@@ -339,10 +339,6 @@ packages:
     peerDependencies:
       eslint: ^6.0.0 || ^7.0.0 || >=8.0.0
 
-  '@eslint-community/regexpp@4.12.2':
-    resolution: {integrity: sha512-EriSTlt5OC9/7SXkRSCAhfSxxoSUgBm33OH+IkwbdpgoqsSsUg7y3uh+IICI/Qg4BBWr3U2i39RpmycbxMq4ew==}
-    engines: {node: ^12.0.0 || ^14.0.0 || >=16.0.0}
-
   '@eslint-community/regexpp@4.12.4':
     resolution: {integrity: sha512-1qH3WeISXHFS8P3QI0lntHlMrlfTh1OarxlRbPNDEkSCqoyXC3apBE7MDyRKOL8HpuW48aQtff30wvEFww/4ww==}
     engines: {node: ^12.0.0 || ^14.0.0 || >=16.0.0}
@@ -469,15 +465,15 @@ packages:
       react-native-svg:
         optional: true
 
-  '@krizaka/config@0.17.0':
-    resolution: {integrity: sha512-fVvkhV10sPAuA2AkrOuYt1ItT7a6hHQUJlUhEUEzgJIl+1majrLfelu2KpWQ1IoW1jsBCZvTvtIyUWAljgf+7Q==}
+  '@krizaka/config@0.29.3':
+    resolution: {integrity: sha512-Zd9D61QNAehMLysj7vOje+UfndC167ncgzY7y03fTPTYeqcQJYrECZcNgn6lUTIqj2PTP+aRpVetBTDRXzm4SQ==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
       eslint: ^9 || ^10
       eslint-config-next: '>=16'
       prettier: ^3
-      typescript: ^5
+      typescript: ^5 || ^6
     peerDependenciesMeta:
       eslint-config-next:
         optional: true
@@ -2859,6 +2855,11 @@ packages:
   yallist@3.1.1:
     resolution: {integrity: sha512-a4UGQaWPH59mOXUYnAG2ewncQS4i4F43Tv3JoAM+s2VDAmS9NsK8GpDMLrCHPksFT7h3K6TOoUNn2pb7RoXx4g==}
 
+  yaml@2.8.3:
+    resolution: {integrity: sha512-AvbaCLOO2Otw/lW5bmh9d/WEdcDFdQp2Z2ZUH3pX9U2ihyUY0nvLv7J6TrWowklRGPYbB/IuIMfYgxaCPg5Bpg==}
+    engines: {node: '>= 14.6'}
+    hasBin: true
+
   yaml@2.9.1:
     resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
     engines: {node: '>= 14.6'}
@@ -3094,8 +3095,6 @@ snapshots:
       eslint: 10.13.0(jiti@2.7.0)
       eslint-visitor-keys: 3.4.3
 
-  '@eslint-community/regexpp@4.12.2': {}
-
   '@eslint-community/regexpp@4.12.4': {}
 
   '@eslint/config-array@0.23.7':
@@ -3224,7 +3223,7 @@ snapshots:
     optionalDependencies:
       react-dom: 19.3.1(react@19.3.1)
 
-  '@krizaka/config@0.17.0(eslint@10.13.0(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)':
+  '@krizaka/config@0.29.3(eslint@10.13.0(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)':
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.13.0(jiti@2.7.0))
       dependency-cruiser: 18.7.0
@@ -3236,6 +3235,7 @@ snapshots:
       tinyglobby: 0.2.17
       typescript: 5.9.3
       typescript-eslint: 8.72.1(eslint@10.13.0(jiti@2.7.0))(typescript@5.9.3)
+      yaml: 2.8.3
     optionalDependencies:
       prettier: 3.9.10
     transitivePeerDependencies:
@@ -4500,7 +4500,7 @@ snapshots:
 
   '@typescript-eslint/eslint-plugin@8.72.1(@typescript-eslint/parser@8.72.1(eslint@10.13.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.13.0(jiti@2.7.0))(typescript@5.9.3)':
     dependencies:
-      '@eslint-community/regexpp': 4.12.2
+      '@eslint-community/regexpp': 4.12.4
       '@typescript-eslint/parser': 8.72.1(eslint@10.13.0(jiti@2.7.0))(typescript@5.9.3)
       '@typescript-eslint/scope-manager': 8.72.1
       '@typescript-eslint/type-utils': 8.72.1(eslint@10.13.0(jiti@2.7.0))(typescript@5.9.3)
@@ -4812,7 +4812,7 @@ snapshots:
 
   eslint-plugin-sonarjs@4.2.2(eslint@10.13.0(jiti@2.7.0)):
     dependencies:
-      '@eslint-community/regexpp': 4.12.2
+      '@eslint-community/regexpp': 4.12.4
       '@sonarsource/analyzer-commons-configurations': 2.31.0-5284
       builtin-modules: 3.3.0
       bytes: 3.1.2
@@ -5313,11 +5313,11 @@ snapshots:
 
   refa@0.12.1:
     dependencies:
-      '@eslint-community/regexpp': 4.12.2
+      '@eslint-community/regexpp': 4.12.4
 
   regexp-ast-analysis@0.7.1:
     dependencies:
-      '@eslint-community/regexpp': 4.12.2
+      '@eslint-community/regexpp': 4.12.4
       refa: 0.12.1
 
   regexp-tree@0.1.27: {}
@@ -5378,7 +5378,7 @@ snapshots:
 
   scslre@0.3.0:
     dependencies:
-      '@eslint-community/regexpp': 4.12.2
+      '@eslint-community/regexpp': 4.12.4
       refa: 0.12.1
       regexp-ast-analysis: 0.7.1
 
@@ -5552,6 +5552,8 @@ snapshots:
   word-wrap@1.2.5: {}
 
   yallist@3.1.1: {}
+
+  yaml@2.8.3: {}
 
   yaml@2.9.1: {}
 
